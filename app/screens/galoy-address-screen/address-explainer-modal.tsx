@@ -6,7 +6,7 @@ import React from "react"
 import { Modal, StyleSheet, TouchableWithoutFeedback, View } from "react-native"
 
 const wallets = [
-  "Bitcoin Beach Wallet",
+  "Blink Wallet",
   "Blue Wallet",
   "Breez",
   "Phoenix",
