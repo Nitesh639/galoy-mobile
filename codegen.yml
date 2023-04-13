@@ -1,6 +1,6 @@
 overwrite: true
-schema: "https://raw.githubusercontent.com/GaloyMoney/galoy/main/src/graphql/main/schema.graphql"
-documents: 
+schema: "https://raw.githubusercontent.com/GaloyMoney/galoy/c5029512bf55bd0bf211124d0e4c1ba32c45a3c7/src/graphql/main/schema.graphql"
+documents:
   - "app/**/*.ts"
   - "app/**/*.tsx"
   - "e2e/**/*.ts"

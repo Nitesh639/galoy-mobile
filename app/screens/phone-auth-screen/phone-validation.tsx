@@ -124,7 +124,6 @@ export const PhoneValidationScreen: React.FC<PhoneValidationScreenProps> = ({
     fetchPolicy: "no-cache",
   })
 
-  const userLogin = userLoginMutation
   const errorWrapped = error?.message ? LL.errors.generic() + error.message : ""
 
   const [code, setCode] = useState("")
@@ -146,7 +145,7 @@ export const PhoneValidationScreen: React.FC<PhoneValidationScreenProps> = ({
       }
 
       try {
-        const { data } = await userLogin({
+        const { data } = await userLoginMutation({
           variables: { input: { phone, code } },
         })
 
@@ -178,7 +177,7 @@ export const PhoneValidationScreen: React.FC<PhoneValidationScreenProps> = ({
         }
       }
     },
-    [loading, userLogin, phone, saveToken, setCode, LL, navigation],
+    [loading, userLoginMutation, phone, saveToken, setCode, LL, navigation],
   )
 
   const updateCode = (code: string) => {

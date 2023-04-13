@@ -37,6 +37,7 @@ import { onError } from "@apollo/client/link/error"
 
 import { getLanguageFromString, getLocaleFromLanguage } from "@app/utils/locale-detector"
 import { MessagingContainer } from "./messaging"
+import { LevelContainer } from "./level-component"
 
 const noRetryOperations = [
   "intraLedgerPaymentSend",
@@ -254,13 +255,15 @@ const GaloyClient: React.FC<PropsWithChildren> = ({ children }) => {
   return (
     <ApolloProvider client={apolloClient.client}>
       <IsAuthedContextProvider value={apolloClient.isAuthed}>
-        <NetworkErrorContextProvider value={networkError}>
-          <MessagingContainer />
-          <LanguageSync />
-          <AnalyticsContainer />
-          <MyPriceUpdates />
-          {children}
-        </NetworkErrorContextProvider>
+        <LevelContainer>
+          <NetworkErrorContextProvider value={networkError}>
+            <MessagingContainer />
+            <LanguageSync />
+            <AnalyticsContainer />
+            <MyPriceUpdates />
+            {children}
+          </NetworkErrorContextProvider>
+        </LevelContainer>
       </IsAuthedContextProvider>
     </ApolloProvider>
   )

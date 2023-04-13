@@ -373,6 +373,17 @@ mutation userContactUpdateAlias($input: UserContactUpdateAliasInput!) {
   }
 }
 
+mutation userDeviceAccountCreate($input: UserDeviceAccountCreateInput!) {
+  userDeviceAccountCreate(input: $input) {
+    authToken
+    errors {
+      message
+      __typename
+    }
+    __typename
+  }
+}
+
 mutation userLogin($input: UserLoginInput!) {
   userLogin(input: $input) {
     errors {
@@ -615,6 +626,7 @@ query homeAuthed {
     phone
     defaultAccount {
       id
+      level
       defaultWalletId
       transactions(first: 20) {
         ...TransactionList
@@ -651,6 +663,18 @@ query language {
   me {
     id
     language
+    __typename
+  }
+}
+
+query level {
+  me {
+    id
+    defaultAccount {
+      id
+      level
+      __typename
+    }
     __typename
   }
 }

@@ -43,6 +43,7 @@ gql`
 
       defaultAccount {
         id
+        level
         defaultWalletId
 
         transactions(first: 20) {
